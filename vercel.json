@@ -1,0 +1,54 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/get/android",
+      "destination": "https://github.com/dechris12/audcut-site/releases/latest/download/AudCut.apk",
+      "permanent": false
+    },
+    {
+      "source": "/get/windows",
+      "destination": "https://github.com/dechris12/audcut-site/releases/latest/download/AudCut-Setup.exe",
+      "permanent": false
+    },
+    {
+      "source": "/store",
+      "destination": "https://www.havenovax.name.ng/store",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/app/sw.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
+}
